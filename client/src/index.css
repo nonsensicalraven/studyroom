@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Doto:wght@900&family=Inter:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Stardos+Stencil:wght@700&display=swap');
+@import 'tailwindcss';
+@import './studyarena.css' layer(components);
+
+@theme {
+  --font-inter: 'Inter', sans-serif;
+  --font-doto: 'Doto', monospace;
+  --font-stencil: 'Stardos Stencil', Georgia, serif;
+  --color-paper: #f0eff4;
+  --color-ink: #2f3061;
+  --color-soot: #0e0a07;
+  --color-leaf: #4a7856;
+  --color-spark: #fe5d26;
+  --animate-cradle-left: cradle-left 2s ease-in-out infinite;
+  --animate-cradle-right: cradle-right 2s ease-in-out infinite;
+
+  @keyframes cradle-left {
+    0%, 50%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(19deg); }
+  }
+
+  @keyframes cradle-right {
+    0%, 50%, 100% { transform: rotate(0deg); }
+    75% { transform: rotate(-19deg); }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
