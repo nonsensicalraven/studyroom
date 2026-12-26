@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { API_BASE_URL } from '../config';
+import AccountPage from './AccountPage';
 
 function Login() {
   const [email, setEmail] = useState('')
@@ -12,7 +13,7 @@ function Login() {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    setMessage('Verifying credentials with the backend vault...')
+    setMessage('Signing you in...')
     setMessageType('info')
 
     try {
@@ -50,60 +51,15 @@ function Login() {
   }
 
   return (
-    <div className="sa-auth-page">
-      <div className="sa-auth-card">
-        <div className="sa-auth-header">
-          <h2>Welcome Back</h2>
-          <p>Sign in to your StudyArena account</p>
-        </div>
-
-        <form onSubmit={handleSubmit}>
-          <div className="sa-form-group">
-            <label htmlFor="email">Email Address</label>
-            <input 
-              id="email"
-              type="email" 
-              value={email} 
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@example.com"
-              required
-            />
-          </div>
-
-          <div className="sa-form-group">
-            <label htmlFor="password">Password</label>
-            <input 
-              id="password"
-              type="password" 
-              value={password} 
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-              required
-            />
-          </div>
-
-          <button type="submit" className="sa-btn sa-btn-primary sa-btn-full">
-            Sign In
-          </button>
-        </form>
-
-        {message && (
-          <div className={`sa-banner sa-banner-${messageType}`} style={{ marginTop: '20px' }}>
-            {message}
-          </div>
-        )}
-
-        <div className="sa-auth-footer">
-          Don't have an account?{' '}
-          <a 
-            onClick={() => navigate('/register')}
-            style={{ cursor: 'pointer', color: 'var(--accent)' }}
-          >
-            Create one here
-          </a>
-        </div>
-      </div>
-    </div>
+    <AccountPage
+      mode="login"
+      values={{ email, password }}
+      onChange={(id, value) => ({ email: setEmail, password: setPassword })[id](value)}
+      onSubmit={handleSubmit}
+      busy={messageType === 'info' || messageType === 'success'}
+      message={message}
+      messageType={messageType}
+    />
   )
 }
 

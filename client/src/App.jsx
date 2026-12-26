@@ -35,11 +35,11 @@ function App() {
       <Routes>
         {/* Landing page is full screen, with no app header */}
         <Route path="/" element={<Landing />} />
+        <Route path="/login" element={<Login key="login" />} />
+        <Route path="/register" element={<Register key="register" />} />
 
         {/* Every other page keeps the existing header and padding */}
         <Route element={<AppShell />}>
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
           <Route path="/lobby" element={<Lobby />} />
           <Route path="/room/:roomCode" element={<Room />} />
         </Route>
